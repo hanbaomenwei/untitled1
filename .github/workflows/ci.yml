@@ -1,0 +1,26 @@
+name: ci.yml
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 检出代码
+      - uses: actions/checkout@v4
+
+      # 2. 设置 Java 环境 (Maven 项目通常需要 Java 8, 11 或 17)
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17' # 这里可以根据您的项目需求改为 '11' 或 '8'
+          distribution: 'temurin'
+          cache: maven # 开启 Maven 缓存，加速构建
+
+      # 3. 构建并运行测试 (Maven 标准命令)
+      # mvn clean test 会自动下载依赖(pom.xml)并运行 src/test/java 中的测试
+      - name: Build and Test with Maven
+        run: mvn -B clean test
